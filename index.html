@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Assignment — Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>The Interactive Demo</h1>
+    <nav>
+      <a href="#form-section">Form</a>
+      <a href="#todo-section">To-Do</a>
+      <a href="#faq-section">FAQ</a>
+    </nav>
+    <button id="themeToggle" class="btn small">Toggle Theme</button>
+  </header>
+
+  <main class="container">
+    <!-- FORM SECTION -->
+    <section id="form-section" class="card">
+      <h2>Sign-up Form (custom JS validation)</h2>
+
+      <p class="hint">Type your name to see the live greeting below. Fill form and click Submit to run the JS validator.</p>
+
+      <div id="greetingPreview" class="greeting">Hello, <strong>friend</strong>!</div>
+
+      <form id="signupForm" novalidate>
+        <div class="form-row">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe" />
+          <small class="error" id="err-name"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="text" placeholder="you@example.com" />
+          <small class="error" id="err-email"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" placeholder="e.g. 21" />
+          <small class="error" id="err-age"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Min 8 characters" />
+          <small class="error" id="err-password"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" />
+          <small class="error" id="err-confirmPassword"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="bio">Short bio</label>
+          <textarea id="bio" name="bio" rows="3" maxlength="200" placeholder="Tell us about yourself..."></textarea>
+          <div class="row-between">
+            <small class="error" id="err-bio"></small>
+            <small id="bioCounter">0 / 200</small>
+          </div>
+        </div>
+
+        <div class="form-row form-row-inline">
+          <label><input type="checkbox" id="terms" /> I agree to the terms</label>
+          <small class="error" id="err-terms"></small>
+        </div>
+
+        <div class="form-row">
+          <button type="submit" class="btn">Submit</button>
+          <button type="button" id="resetForm" class="btn ghost">Reset</button>
+        </div>
+
+        <div id="formMessage" class="form-message" aria-live="polite"></div>
+      </form>
+
+      <h3>Previous submissions</h3>
+      <ul id="submissionsList" class="list"></ul>
+    </section>
+
+    <!-- TODO SECTION -->
+    <section id="todo-section" class="card">
+      <h2>To-Do List</h2>
+      <p class="hint">Add tasks, mark complete, delete — tasks persist in <code>localStorage</code>.</p>
+
+      <div class="form-row">
+        <input id="newTaskInput" type="text" placeholder="New task..." />
+        <button id="addTaskBtn" class="btn">Add</button>
+      </div>
+
+      <ul id="tasksList" class="todo-list" aria-live="polite"></ul>
+      <div class="row-between">
+        <button id="clearCompleted" class="btn ghost small">Clear Completed</button>
+        <button id="clearAll" class="btn ghost small">Clear All</button>
+      </div>
+    </section>
+
+    <!-- FAQ / ACCORDION SECTION -->
+    <section id="faq-section" class="card">
+      <h2>FAQ — Accordion</h2>
+      <div class="accordion">
+        <button class="accordion-item">
+          <span class="q">What's validated in the form?</span>
+          <span class="toggle">+</span>
+          <div class="answer">Name, email format, age range (16–120), strong password, confirm match, bio length, terms checkbox.</div>
+        </button>
+
+        <button class="accordion-item">
+          <span class="q">Does the to-do persist?</span>
+          <span class="toggle">+</span>
+          <div class="answer">Yes — tasks are stored in <code>localStorage</code> and loaded when the page opens.</div>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Assignment demo — custom JS form validation & interactive features</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
